@@ -2,6 +2,51 @@ const router = require('express').Router()
 const mongoose = require('mongoose')
 const Product = require('../models/Product')
 
+// BONUS(1):
+router.get('/low-stock',
+    async (req, res) => {
+        try{
+            const lowStockProducts = await Product.find({ quantity: { $lt: 3}})
+            res.status(200).json(lowStockProducts)
+        }
+        catch(err){
+           res.status(500).jsonp({message: err.message}) 
+        }
+    }
+)
+
+router.get('/statistics',
+    async (req, res) => {
+        try{
+
+            let totalProducts = 0
+            let totalValue = 0
+            const allProducts = await Product.find()
+
+            allProducts.forEach( item => {
+                return totalProducts += item.quantity
+            })
+
+            allProducts.forEach( item => {
+                return totalValue += item.price
+            })
+
+            const lowStockProducts = await Product.find({ quantity: { $lt: 3}})
+
+            const statistics = {
+                "Total Products" : totalProducts,
+                "Total Value": totalValue,
+                "Low Stock Items" : lowStockProducts.length
+            }
+
+            res.status(200).json(statistics)
+        }
+        catch(err){
+            res.status(500).json({message: err.message})
+        }
+    }
+)
+
 router.post('/',
     async (req, res) => {
         try {
@@ -114,4 +159,6 @@ router.delete('/:productId',
         }
     }
 )
+
+
 module.exports = router
