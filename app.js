@@ -5,8 +5,8 @@ const dotenv = require("dotenv").config() //this allows me to use my .env values
 const morgan = require('morgan')
 const cors = require('cors')
 
-
-const productController = require('./controllers/product.controller')
+// const productController = require('./controllers/product.controller')
+const productRoutes = require('./routes/product.routes')
 
 // Middleware
 app.use(
@@ -23,6 +23,7 @@ app.get('/test',(req,res)=>{
   res.json({message: 'App Works'})
 })
 
-app.use('/products', productController)
+// app.use('/products', productController)
+app.use('/products', productRoutes)
 
 module.exports = app
