@@ -29,7 +29,7 @@ async function getAllProducts(req, res) {
         res.status(200).json(allProducts)
     }
     catch (err) {
-        res.status(500).jsonp({ message: err.message })
+        res.status(500).json({ message: err.message })
     }
 }
 
